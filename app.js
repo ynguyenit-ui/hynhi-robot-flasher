@@ -41,8 +41,8 @@ function loadManifest() {
     const items = [manifest.version, build.chipFamily, build.parts.length + ' phần nạp'];
     try {
       const app = build.parts.find(p => p.path === 'xiaozhi.bin' || p.path === 'hynhi_bt_bridge.bin');
-      const head = await fetch('firmware/' + dir + '/' + app.path, { method: 'HEAD' });
-      const size = Number(head.headers.get('content-length'));
+      const head = await fetch('firmware/' + dir + '/' + app.path, { headers: { Range: 'bytes=0-0' }, cache: 'no-store' });
+      const size = Number((head.headers.get('content-range') || '').split('/')[1]);  // content-length is the gzipped size
       if (size) items.push('Ứng dụng ' + (size / 1048576).toFixed(1) + ' MB');
     } catch { /* kích thước chỉ để tham khảo */ }
     facts.innerHTML = items.map(t => '<li>' + esc(t) + '</li>').join('');

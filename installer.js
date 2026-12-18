@@ -94,16 +94,27 @@ function pad4(u8) {
 }
 
 /* ---------- download with progress ---------- */
-async function fetchPart(url, onBytes) {
+// GitHub Pages sends .bin files gzipped, so content-length is the compressed size. A Range request
+// is never compressed and its content-range gives the real size (0 = unknown).
+async function fileSize(url) {
+  try {
+    const r = await fetch(url, { headers: { Range: 'bytes=0-0' }, cache: 'no-store' });
+    const m = /\/(\d+)$/.exec(r.headers.get('content-range') || '');
+    if (r.body) r.body.cancel().catch(() => {});
+    return m ? Number(m[1]) : 0;
+  } catch { return 0; }
+}
+async function fetchPart(url, size, onBytes) {
   if (cache.has(url)) { onBytes(cache.get(url).length); return cache.get(url); }
+  const name = url.split('/').pop();
   const r = await fetch(url, { cache: 'no-cache' });
-  if (!r.ok) throw new Error('Không tải được ' + url.split('/').pop() + ' (HTTP ' + r.status + ')');
-  const total = Number(r.headers.get('content-length')) || 0;
-  if (!r.body || !total) { const b = new Uint8Array(await r.arrayBuffer()); onBytes(b.length); cache.set(url, b); return b; }
-  const out = new Uint8Array(total); let got = 0;
+  if (!r.ok) throw new Error('Không tải được ' + name + ' (HTTP ' + r.status + ')');
+  const chunks = []; let got = 0;
   const reader = r.body.getReader();
-  for (;;) { const { done, value } = await reader.read(); if (done) break; out.set(value, got); got += value.length; onBytes(got); }
-  const b = got === total ? out : out.slice(0, got);
+  for (;;) { const { done, value } = await reader.read(); if (done) break; chunks.push(value); got += value.length; onBytes(got); }
+  if (!got || (size && got !== size)) throw new Error('Tải ' + name + ' chưa đủ (' + got + '/' + size + ' byte). Kiểm tra mạng rồi bấm nạp lại.');
+  const b = new Uint8Array(got); let at = 0;
+  for (const c of chunks) { b.set(c, at); at += c.length; }
   cache.set(url, b);
   return b;
 }
@@ -166,14 +177,13 @@ async function run() {
     /* 3. download every part (cached for retries) */
     step('download', 'run');
     const parts = build.parts.map(p => ({ ...p, url: dir + p.path }));
-    const sizes = await Promise.all(parts.map(p => fetch(p.url, { method: 'HEAD', cache: 'no-cache' })
-      .then(r => Number(r.headers.get('content-length')) || 0).catch(() => 0)));
-    const totalDl = sizes.reduce((a, b) => a + b, 0) || 1;
+    const sizes = await Promise.all(parts.map(p => fileSize(p.url)));
+    const totalDl = sizes.every(Boolean) ? sizes.reduce((a, b) => a + b, 0) : 0;
     const got = parts.map(() => 0);
     for (let i = 0; i < parts.length; i++) {
-      parts[i].data = pad4(await fetchPart(parts[i].url, n => {
+      parts[i].data = pad4(await fetchPart(parts[i].url, sizes[i], n => {
         got[i] = n; const sum = got.reduce((a, b) => a + b, 0);
-        progress(sum / totalDl * 100, 'Đang tải ' + fmtSize(sum) + ' / ' + fmtSize(totalDl));
+        progress(totalDl ? sum / totalDl * 100 : 0, 'Đang tải ' + fmtSize(sum) + (totalDl ? ' / ' + fmtSize(totalDl) : ''));
       }));
     }
     step('download', 'done', fmtSize(parts.reduce((a, p) => a + p.data.length, 0)));
