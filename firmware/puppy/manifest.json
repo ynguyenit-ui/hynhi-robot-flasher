@@ -1,6 +1,6 @@
 {
   "name": "Hynhi Puppy",
-  "version": "Hynhi Puppy 1.0 · 18/12/2026 · chó robot 4 chân: hội thoại liên tục, lắc lư theo nhạc, trò hài, LED cầu vồng",
+  "version": "Hynhi Puppy 1.0 · 18/12/2026 · chó robot 4 chân: khử nhiễu mic, ra lệnh giọng nói cho mọi cài đặt, lắc lư theo nhạc, LED cầu vồng",
   "new_install_prompt_erase": true,
   "builds": [
     {

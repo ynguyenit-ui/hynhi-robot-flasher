@@ -1,8 +1,8 @@
 {
-  "build": 2026121803,
+  "build": 2026121804,
   "version": "Puppy 1.0",
-  "size": 7346448,
-  "sha256": "8ea8634c8f685b04ff5aa6d6b481ff92890aa303a3dc893f5b53ef1779885eff",
+  "size": 7368784,
+  "sha256": "bc13c9f63ad3e30dd2672fe8a3b8abc5a4d026973b2b69c1de58988be223289e",
   "file": "xiaozhi.bin",
-  "notes": "Hội thoại liên tục, lắc lư theo nhạc, trò hài, LED mới, trang điều khiển gọn."
+  "notes": "Khử nhiễu mic, Wi-Fi ổn định, ra lệnh giọng nói cho mọi cài đặt, giao diện rộng màu xanh."
 }
