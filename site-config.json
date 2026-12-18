@@ -33,6 +33,9 @@
     "cam": {
       "visible": true
     },
+    "puppy": {
+      "visible": true
+    },
     "btbridge": {
       "visible": true
     }
@@ -46,7 +49,8 @@
     "protect": [
       "custom",
       "cam",
-      "btbridge"
+      "btbridge",
+      "puppy"
     ],
     "hint": ""
   },

@@ -70,7 +70,7 @@ window.hynhiHash = async (salt, text) => {
   function applyFirmwareLock(cfg) {
     const fw = cfg.firmware || {};
     if (!fw.password_sha256) return;
-    const protect = Array.isArray(fw.protect) && fw.protect.length ? fw.protect : ['custom', 'cam', 'btbridge'];
+    const protect = Array.isArray(fw.protect) && fw.protect.length ? fw.protect : ['custom', 'cam', 'puppy', 'btbridge'];
     const installer = document.getElementById('installer');
     if (!installer) return;
     const box = document.createElement('form');

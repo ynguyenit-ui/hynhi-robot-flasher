@@ -51,7 +51,7 @@ function loadManifest() {
 
 /* Firmware choice (desk robot / Robot Camera): drives the installer and the wiring diagram below it. */
 function selectFirmware(dir) {
-  firmwareDir = ['cam', 'btbridge'].includes(dir) ? dir : 'custom';
+  firmwareDir = ['cam', 'puppy', 'btbridge'].includes(dir) ? dir : 'custom';
   const bridge = firmwareDir === 'btbridge';
   document.querySelectorAll('[data-fw-pick]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.fwPick === firmwareDir)));
   document.getElementById('installer').setAttribute('manifest', 'firmware/' + firmwareDir + '/manifest.json');
@@ -59,7 +59,7 @@ function selectFirmware(dir) {
   document.getElementById('bridge-note').hidden = !bridge;
   document.getElementById('wiring').hidden = bridge;
   document.getElementById('wiring-link').hidden = bridge;
-  if (!bridge) document.getElementById('wiring-title').textContent = 'Sơ đồ đấu nối · ' + (firmwareDir === 'cam' ? 'Robot Camera' : 'Robot để bàn');
+  if (!bridge) document.getElementById('wiring-title').textContent = 'Sơ đồ đấu nối · ' + ({ cam: 'Robot Camera', puppy: 'Robot chó Puppy' }[firmwareDir] || 'Robot để bàn');
   try { localStorage.setItem('hynhi-fw', firmwareDir); } catch { /* chỉ để nhớ lựa chọn */ }
   if (!bridge) drawWiring(firmwareDir);
   loadManifest();

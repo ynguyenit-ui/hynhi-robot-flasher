@@ -4,13 +4,13 @@
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const FILE = 'site-config.json';
   const TAB_NAMES = { firmware: 'Nạp firmware', phicom: 'Loa Phicom', mcp: 'MCP', diag: 'Chẩn đoán' };
-  const VARIANTS = { custom: 'Robot để bàn', cam: 'Robot Camera', btbridge: 'Loa Bluetooth (ESP32)' };
+  const VARIANTS = { custom: 'Robot để bàn', cam: 'Robot Camera', puppy: 'Robot chó Puppy', btbridge: 'Loa Bluetooth (ESP32)' };
   const DEFAULT_CFG = {
     version: 1, announcement: { text: '', tone: 'info' },
     tabs: Object.entries(TAB_NAMES).map(([id, label]) => ({ id, label, visible: true })),
-    variants: { custom: { visible: true }, cam: { visible: true }, btbridge: { visible: true } },
+    variants: { custom: { visible: true }, cam: { visible: true }, puppy: { visible: true }, btbridge: { visible: true } },
     texts: {}, theme: { accent: '' },
-    firmware: { password_sha256: '', protect: ['custom', 'cam', 'btbridge'], hint: '' },
+    firmware: { password_sha256: '', protect: ['custom', 'cam', 'puppy', 'btbridge'], hint: '' },
     mcp: { server: 'https://hynhi-mcp.onrender.com', password_sha256: '' },
   };
   let token = '', repo = '', sha = '', saved = '', cfg = null, defaults = {};

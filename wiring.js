@@ -38,6 +38,30 @@ const BOARDS = {
       { short: 'L298N · 2 bánh N20', snote: 'giữ jumper ENA / ENB', art: 'motor', pins: [['IN1', 8, 'pwm'], ['IN2', 21, 'pwm'], ['IN3', 1, 'pwm'], ['IN4', 2, 'pwm']] }
     ]
   },
+  puppy: {
+    title: 'HYNHI PUPPY · ROBOT CHÓ 4 CHÂN',
+    subtitle: 'Robot chó · bo ESP32-S3 N16R8 44 chân · đổi chân servo trong mục Cân chỉnh chân và GPIO của trang cấu hình',
+    boardName: 'ESP32-S3 N16R8', boardSub: 'DevKit 44 chân', camera: false,
+    left: ['3V3', '3V3', 'RST', '4', '5', '6', '7', '15', '16', '17', '18', '8', '3', '46', '9', '10', '11', '12', '13', '14', '5V', 'GND'],
+    right: ['GND', '43', '44', '1', '2', '42', '41', '40', '39', '38', '37', '36', '35', '0', '45', '48', '47', '21', '20', '19', 'GND', 'GND'],
+    usable: [...range(0, 18), 21, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48],
+    kind: n => (n >= 35 && n <= 37) ? ['PSRAM', '#b91c1c'] : (n === 19 || n === 20) ? ['USB', '#7c3aed'] : null,
+    ports: [['USB', 'GPIO19/20'], ['UART', 'GPIO43/44']],
+    rail33: 'Đường 3,3 V từ chân 3V3 của bo: micro, màn hình, cảm biến chạm',
+    rail5: 'bo · ampli · LED',
+    powerNote: 'Năm servo cần nguồn 5 V riêng ≥ 2 A. Mọi module nối GND chung với bo.',
+    modules: [
+      { short: 'Màn ST7789', snote: 'SPI · 240×240 · 3,3 V', art: 'display', pins: [['SCL / SCLK', 9, 'spi'], ['SDA / MOSI', 10, 'spi'], ['DC', 46, 'gpio'], ['RES / RST', 11, 'gpio'], ['BLK', 3, 'gpio']] },
+      { short: 'Micro INMP441', snote: 'I²S · 3,3 V · L/R nối GND', art: 'mic', pins: [['WS', 4, 'i2s'], ['SCK', 5, 'i2s'], ['SD', 6, 'i2s']] },
+      { short: 'Ampli MAX98357A', snote: 'I²S · 5 V', art: 'amp', pins: [['DIN', 7, 'i2s'], ['BCLK', 15, 'i2s'], ['LRC', 16, 'i2s']] },
+      { short: 'Servo chân trái', snote: 'PWM · 5 V riêng', art: 'servo', pins: [['Trước trái', 17, 'pwm'], ['Sau trái', 18, 'pwm']] },
+      { short: 'Servo chân phải', snote: 'PWM · 5 V riêng', art: 'servo', pins: [['Trước phải', 39, 'pwm'], ['Sau phải', 38, 'pwm']] },
+      { short: 'Servo đuôi', snote: 'PWM · 5 V riêng', art: 'servo', pins: [['Đuôi', 8, 'pwm']] },
+      { short: 'LED WS2812', snote: '8 bóng · 5 V', art: 'strip', pins: [['DIN', 12, 'gpio']] },
+      { short: 'Cảm biến chạm', snote: '3,3 V · cũng là nút BOOT', art: 'touch', pins: [['I/O', 0, 'gpio']] },
+      { short: 'Đo pin', snote: 'qua cầu chia áp ½, tối đa 3,3 V', art: 'led', pins: [['Giữa cầu chia', 14, 'analog']] }
+    ]
+  },
   cam: {
     title: 'HYNHI ROBOT CAMERA · ESP32-S3 CUSTOM GPIO',
     subtitle: 'Robot Camera · bo ESP32-S3 CAM N16R8 · camera OV3660 / OV5640 tự nhận · mọi chân đổi được trong tab Chân GPIO',
