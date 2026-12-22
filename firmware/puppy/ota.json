@@ -1,8 +1,8 @@
 {
-  "build": 2026121804,
+  "build": 2026121806,
   "version": "Puppy 1.0",
-  "size": 7368784,
-  "sha256": "bc13c9f63ad3e30dd2672fe8a3b8abc5a4d026973b2b69c1de58988be223289e",
+  "size": 7415600,
+  "sha256": "d1d0be9e4938432534ea330bc3c906f0111e6d83b2a05e66411fe80cebfb1924",
   "file": "xiaozhi.bin",
-  "notes": "Khử nhiễu mic, Wi-Fi ổn định, ra lệnh giọng nói cho mọi cài đặt, giao diện rộng màu xanh."
+  "notes": "Chạm cảm biến lần nữa để về chờ, nút Thử khi hiệu chỉnh servo, đi tè nhấc chân cao, lắc lư theo nhạc giơ từng tay, hiện lại mặt đồng hồ."
 }

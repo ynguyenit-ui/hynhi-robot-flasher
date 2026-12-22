@@ -1,6 +1,6 @@
 {
   "name": "Hynhi Puppy",
-  "version": "Hynhi Puppy 1.0 · 18/12/2026 · chó robot 4 chân: khử nhiễu mic, ra lệnh giọng nói cho mọi cài đặt, lắc lư theo nhạc, LED cầu vồng",
+  "version": "Hynhi Puppy 1.0 · 22/12/2026 · chó robot 4 chân: chạm để đánh thức/về chờ, thử servo trước khi lưu, lắc lư theo nhạc, mặt đồng hồ",
   "new_install_prompt_erase": true,
   "builds": [
     {
