@@ -1,8 +1,8 @@
 {
-  "build": 2026122401,
+  "build": 2026122402,
   "version": "Culi 2.5.2",
-  "size": 7898224,
-  "sha256": "29bca36e4b7b4bbc1874801ef2806e308c14dc3d8df568760a201fe923595cbf",
+  "size": 7899296,
+  "sha256": "ce203205ab383a1f47ee1fe83603737f3a2d63c14a3ddab07946a0c59300e5b0",
   "file": "ota.bin",
-  "notes": "Sửa lỗi tự khởi động lại khi đồng bộ Smart Life; địa điểm trên màn hình chờ hiện đủ, tự rút gọn."
+  "notes": "Sửa lỗi tự khởi động lại khi đồng bộ Smart Life (danh sách thiết bị dài); địa điểm trên màn hình chờ hiện đủ, tự rút gọn."
 }
